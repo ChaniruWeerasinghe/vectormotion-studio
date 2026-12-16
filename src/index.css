@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-app: #ffffff;
+    --bg-panel: #ffffff;
+    --bg-elevated: #f7f8ff;
+    --bg-input: #ffffff;
+    --bg-hover: #eef2ff;
+    --border-subtle: #e0e7ff;
+    --border-strong: #c7d2fe;
+    --text-primary: #18181b;
+    --text-secondary: #3f3f46;
+    --text-muted: #52525b;
+    --accent-primary: #4f46e5;
+    --accent-hover: #4338ca;
+    --accent-soft: #eef2ff;
+    --danger: #dc2626;
+    --success: #16a34a;
+  }
+
+  .dark {
+    --bg-app: #0b0f19;
+    --bg-panel: #111827;
+    --bg-elevated: #161e2e;
+    --bg-input: #0f172a;
+    --bg-hover: #1e293b;
+    --border-subtle: #1e293b;
+    --border-strong: #334155;
+    --text-primary: #f4f4f5;
+    --text-secondary: #d4d4d8;
+    --text-muted: #a1a1aa;
+    --accent-primary: #6366f1;
+    --accent-hover: #818cf8;
+    --accent-soft: #1e1b4b;
+    --danger: #ef4444;
+    --success: #22c55e;
+  }
+
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+}
+
+.checkerboard-surface {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #e0e7ff 25%, transparent 25%),
+    linear-gradient(-45deg, #e0e7ff 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e0e7ff 75%),
+    linear-gradient(-45deg, transparent 75%, #e0e7ff 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+.dark .checkerboard-surface {
+  background-color: #0f172a;
+  background-image:
+    linear-gradient(45deg, #1e293b 25%, transparent 25%),
+    linear-gradient(-45deg, #1e293b 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1e293b 75%),
+    linear-gradient(-45deg, transparent 75%, #1e293b 75%);
+}
