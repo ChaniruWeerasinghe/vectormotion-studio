@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useReducer, useState } from 'react';
 import { HeaderBar } from './components/layout/HeaderBar';
+import { ShapeSidebar } from './components/layout/ShapeSidebar';
 import { Toast, type ToastMessage } from './components/ui/Toast';
 import {
   getInitialHistoryState,
@@ -132,9 +133,11 @@ export function App() {
             borderColor: 'var(--border-subtle)',
           }}
         >
-          <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-            Shape & Graphics Inspector (Task 5)
-          </p>
+          <ShapeSidebar
+            state={state}
+            onUpdate={updateState}
+            onNotify={showToast}
+          />
         </aside>
 
         <section
