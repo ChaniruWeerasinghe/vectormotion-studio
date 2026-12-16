@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { HeaderBar } from './components/layout/HeaderBar';
 import { MotionSidebar } from './components/layout/MotionSidebar';
+import { PhysicsStageOverlay } from './components/layout/PhysicsStageOverlay';
 import { ShapeSidebar } from './components/layout/ShapeSidebar';
 import { ViewportStage } from './components/layout/ViewportStage';
 import { Toast, type ToastMessage } from './components/ui/Toast';
@@ -31,6 +32,7 @@ export function App() {
   });
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
+  const [gustSignal, setGustSignal] = useState(0);
   const svgRef = useRef<SVGSVGElement | null>(null);
 
   const showToast = useCallback((text: string, type: 'success' | 'error' = 'success') => {
@@ -151,6 +153,9 @@ export function App() {
             state={state}
             svgRef={svgRef}
             onUpdate={updateState}
+            physicsOverlay={
+              <PhysicsStageOverlay state={state} gustSignal={gustSignal} />
+            }
           />
         </section>
 
@@ -161,7 +166,11 @@ export function App() {
             borderColor: 'var(--border-subtle)',
           }}
         >
-          <MotionSidebar state={state} onUpdate={updateState} />
+          <MotionSidebar
+            state={state}
+            onUpdate={updateState}
+            onTriggerGust={() => setGustSignal((g) => g + 1)}
+          />
         </aside>
       </main>
 
