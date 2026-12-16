@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useReducer, useState } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { HeaderBar } from './components/layout/HeaderBar';
 import { ShapeSidebar } from './components/layout/ShapeSidebar';
+import { ViewportStage } from './components/layout/ViewportStage';
 import { Toast, type ToastMessage } from './components/ui/Toast';
 import {
   getInitialHistoryState,
@@ -29,6 +30,7 @@ export function App() {
   });
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
+  const svgRef = useRef<SVGSVGElement | null>(null);
 
   const showToast = useCallback((text: string, type: 'success' | 'error' = 'success') => {
     setToast({ id: Date.now(), text, type });
@@ -144,11 +146,11 @@ export function App() {
           className="relative flex min-h-[420px] flex-col lg:overflow-hidden"
           style={{ backgroundColor: 'var(--bg-elevated)' }}
         >
-          <div className="flex flex-1 items-center justify-center p-6">
-            <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-              Live Viewport & Surface Tester (Task 6)
-            </p>
-          </div>
+          <ViewportStage
+            state={state}
+            svgRef={svgRef}
+            onUpdate={updateState}
+          />
         </section>
 
         <aside
