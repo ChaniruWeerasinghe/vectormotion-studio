@@ -158,7 +158,7 @@ export function ExportModal({
                       : 'var(--bg-input)',
                   color:
                     state.optimizer.precision === p
-                      ? '#ffffff'
+                      ? 'var(--accent-contrast)'
                       : 'var(--text-primary)',
                 }}
               >
@@ -262,8 +262,8 @@ export function ExportModal({
                 <button
                   type="button"
                   onClick={() => handleRasterDownload('png')}
-                  className="flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-white"
-                  style={{ backgroundColor: 'var(--accent-primary)' }}
+                  className="flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold"
+                  style={{ backgroundColor: 'var(--accent-primary)', color: 'var(--accent-contrast)' }}
                 >
                   <ImageIcon className="h-4 w-4" />
                   Download PNG ({rasterScale}x)
@@ -319,8 +319,8 @@ export function ExportModal({
             <button
               type="button"
               onClick={handleDownloadFile}
-              className="flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold text-white"
-              style={{ backgroundColor: 'var(--accent-primary)' }}
+              className="flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold"
+              style={{ backgroundColor: 'var(--accent-primary)', color: 'var(--accent-contrast)' }}
             >
               <Download className="h-3.5 w-3.5" />
               Download File

@@ -4,37 +4,39 @@
   :root {
     --bg-app: #ffffff;
     --bg-panel: #ffffff;
-    --bg-elevated: #f7f8ff;
+    --bg-elevated: #fafafa;
     --bg-input: #ffffff;
-    --bg-hover: #eef2ff;
-    --border-subtle: #e0e7ff;
-    --border-strong: #c7d2fe;
+    --bg-hover: #f4f4f5;
+    --border-subtle: #e4e4e7;
+    --border-strong: #d4d4d8;
     --text-primary: #18181b;
     --text-secondary: #3f3f46;
-    --text-muted: #52525b;
-    --accent-primary: #4f46e5;
-    --accent-hover: #4338ca;
-    --accent-soft: #eef2ff;
-    --danger: #dc2626;
-    --success: #16a34a;
+    --text-muted: #71717a;
+    --accent-primary: #18181b;
+    --accent-hover: #27272a;
+    --accent-soft: #f4f4f5;
+    --accent-contrast: #ffffff;
+    --danger: #18181b;
+    --success: #18181b;
   }
 
   .dark {
-    --bg-app: #0b0f19;
-    --bg-panel: #111827;
-    --bg-elevated: #161e2e;
-    --bg-input: #0f172a;
-    --bg-hover: #1e293b;
-    --border-subtle: #1e293b;
-    --border-strong: #334155;
-    --text-primary: #f4f4f5;
+    --bg-app: #09090b;
+    --bg-panel: #111113;
+    --bg-elevated: #18181b;
+    --bg-input: #111113;
+    --bg-hover: #27272a;
+    --border-subtle: #27272a;
+    --border-strong: #3f3f46;
+    --text-primary: #fafafa;
     --text-secondary: #d4d4d8;
     --text-muted: #a1a1aa;
-    --accent-primary: #6366f1;
-    --accent-hover: #818cf8;
-    --accent-soft: #1e1b4b;
-    --danger: #ef4444;
-    --success: #22c55e;
+    --accent-primary: #fafafa;
+    --accent-hover: #e4e4e7;
+    --accent-soft: #27272a;
+    --accent-contrast: #18181b;
+    --danger: #fafafa;
+    --success: #fafafa;
   }
 
   body {
@@ -49,19 +51,19 @@
 .checkerboard-surface {
   background-color: #ffffff;
   background-image:
-    linear-gradient(45deg, #e0e7ff 25%, transparent 25%),
-    linear-gradient(-45deg, #e0e7ff 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #e0e7ff 75%),
-    linear-gradient(-45deg, transparent 75%, #e0e7ff 75%);
+    linear-gradient(45deg, #f4f4f5 25%, transparent 25%),
+    linear-gradient(-45deg, #f4f4f5 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f4f4f5 75%),
+    linear-gradient(-45deg, transparent 75%, #f4f4f5 75%);
   background-size: 20px 20px;
   background-position: 0 0, 0 10px, 10px -10px, -10px 0;
 }
 
 .dark .checkerboard-surface {
-  background-color: #0f172a;
+  background-color: #09090b;
   background-image:
-    linear-gradient(45deg, #1e293b 25%, transparent 25%),
-    linear-gradient(-45deg, #1e293b 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #1e293b 75%),
-    linear-gradient(-45deg, transparent 75%, #1e293b 75%);
+    linear-gradient(45deg, #18181b 25%, transparent 25%),
+    linear-gradient(-45deg, #18181b 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #18181b 75%),
+    linear-gradient(-45deg, transparent 75%, #18181b 75%);
 }

@@ -36,7 +36,7 @@ export function RangeSlider({
         step={step}
         value={value}
         onChange={(e) => onChange(parseFloat(e.target.value))}
-        className="h-1.5 w-full cursor-pointer appearance-none rounded-lg accent-indigo-600"
+        className="h-1.5 w-full cursor-pointer appearance-none rounded-lg accent-zinc-900 dark:accent-zinc-100"
         style={{ backgroundColor: 'var(--border-subtle)' }}
       />
     </div>

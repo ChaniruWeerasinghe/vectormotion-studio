@@ -293,7 +293,7 @@ export function ViewportStage({
       >
         {state.viewport.surface === 'hero' && (
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-8 text-center opacity-40">
-            <div className="mb-3 flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3 py-1 text-xs text-indigo-300">
+            <div className="mb-3 flex items-center gap-2 rounded-full border border-zinc-500/30 bg-zinc-500/10 px-3 py-1 text-xs text-zinc-300">
               <Layers className="h-3.5 w-3.5" />
               Mock Hero Overlay
             </div>
@@ -371,7 +371,7 @@ export function ViewportStage({
               </defs>
 
               {state.viewport.showGrid && (
-                <g opacity={0.25} stroke="#6366f1" strokeWidth={0.5}>
+                <g opacity={0.25} stroke="#71717a" strokeWidth={0.5}>
                   {Array.from({ length: 7 }).map((_, i) => {
                     const pos = ((i + 1) * w) / 8;
                     return (
@@ -432,7 +432,7 @@ export function ViewportStage({
                     cy={node.y}
                     r={2.5}
                     fill="#ffffff"
-                    stroke="#4f46e5"
+                    stroke="#18181b"
                     strokeWidth={1.2}
                     className="cursor-grab active:cursor-grabbing"
                     onPointerDown={(e) => {

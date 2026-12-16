@@ -60,7 +60,7 @@ export function HeaderBar({
         <div className="flex items-center gap-2">
           <div
             className="flex h-7 w-7 items-center justify-center rounded-lg"
-            style={{ backgroundColor: 'var(--accent-primary)', color: '#ffffff' }}
+            style={{ backgroundColor: 'var(--accent-primary)', color: 'var(--accent-contrast)' }}
           >
             <Sparkles className="h-4 w-4" />
           </div>
@@ -171,8 +171,8 @@ export function HeaderBar({
         <button
           type="button"
           onClick={onOpenExport}
-          className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white transition-colors"
-          style={{ backgroundColor: 'var(--accent-primary)' }}
+          className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors"
+          style={{ backgroundColor: 'var(--accent-primary)', color: 'var(--accent-contrast)' }}
         >
           <Download className="h-3.5 w-3.5" />
           <span>Export</span>

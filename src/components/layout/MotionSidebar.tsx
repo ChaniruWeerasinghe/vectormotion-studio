@@ -325,8 +325,8 @@ export function MotionSidebar({
             <button
               type="button"
               onClick={onTriggerGust}
-              className="flex w-full items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-white transition-colors"
-              style={{ backgroundColor: 'var(--accent-primary)' }}
+              className="flex w-full items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition-colors"
+              style={{ backgroundColor: 'var(--accent-primary)', color: 'var(--accent-contrast)' }}
             >
               <Wind className="h-3.5 w-3.5" />
               Trigger Wind Gust
