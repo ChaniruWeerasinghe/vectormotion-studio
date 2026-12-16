@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { HeaderBar } from './components/layout/HeaderBar';
+import { MotionSidebar } from './components/layout/MotionSidebar';
 import { ShapeSidebar } from './components/layout/ShapeSidebar';
 import { ViewportStage } from './components/layout/ViewportStage';
 import { Toast, type ToastMessage } from './components/ui/Toast';
@@ -160,9 +161,7 @@ export function App() {
             borderColor: 'var(--border-subtle)',
           }}
         >
-          <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-            Motion & Physics Engine (Tasks 7 & 8)
-          </p>
+          <MotionSidebar state={state} onUpdate={updateState} />
         </aside>
       </main>
 

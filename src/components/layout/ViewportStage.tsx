@@ -7,6 +7,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { buildShapeFromState } from '../../engine/generators/shapeBuilder';
+import { compileCssKeyframes } from '../../engine/motion/cssCompiler';
 import type { StudioState, SurfaceType } from '../../types/studio';
 import { CustomSelect, type SelectOption } from '../ui/CustomSelect';
 
@@ -324,6 +325,9 @@ export function ViewportStage({
               className="overflow-visible select-none"
             >
               <defs>
+                {state.motionMode === 'css' && (
+                  <style>{compileCssKeyframes(state.cssAnimation)}</style>
+                )}
                 {state.fill.mode === 'linear' && (
                   <linearGradient id="vm-gradient" x1={x1} y1={y1} x2={x2} y2={y2}>
                     {state.fill.stops.map((s) => (
