@@ -4,6 +4,7 @@ import { MotionSidebar } from './components/layout/MotionSidebar';
 import { PhysicsStageOverlay } from './components/layout/PhysicsStageOverlay';
 import { ShapeSidebar } from './components/layout/ShapeSidebar';
 import { ViewportStage } from './components/layout/ViewportStage';
+import { ExportModal } from './components/modals/ExportModal';
 import { Toast, type ToastMessage } from './components/ui/Toast';
 import {
   getInitialHistoryState,
@@ -175,28 +176,12 @@ export function App() {
       </main>
 
       {exportOpen && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-          <div
-            className="w-full max-w-md rounded-xl border p-5 shadow-2xl"
-            style={{
-              backgroundColor: 'var(--bg-panel)',
-              borderColor: 'var(--border-strong)',
-            }}
-          >
-            <h2 className="text-sm font-semibold">Export (Task 9)</h2>
-            <p className="mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
-              Multi-format export modal will be implemented in Task 9.
-            </p>
-            <button
-              type="button"
-              onClick={() => setExportOpen(false)}
-              className="mt-4 rounded-lg px-3 py-1.5 text-xs font-medium text-white"
-              style={{ backgroundColor: 'var(--accent-primary)' }}
-            >
-              Close
-            </button>
-          </div>
-        </div>
+        <ExportModal
+          state={state}
+          onUpdate={updateState}
+          onClose={() => setExportOpen(false)}
+          onNotify={showToast}
+        />
       )}
 
       <Toast toast={toast} onDismiss={() => setToast(null)} />
