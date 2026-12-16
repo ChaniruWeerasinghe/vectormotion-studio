@@ -5,6 +5,7 @@ import type {
   MotionMode,
   StudioState,
 } from '../../types/studio';
+import { CustomCheckbox } from '../ui/CustomCheckbox';
 import { CustomSelect, type SelectOption } from '../ui/CustomSelect';
 import { RangeSlider } from '../ui/RangeSlider';
 
@@ -201,38 +202,32 @@ export function MotionSidebar({
             />
           </div>
 
-          <label className="flex items-center justify-between text-xs pt-1">
-            <span style={{ color: 'var(--text-secondary)' }}>Reverse Direction</span>
-            <input
-              type="checkbox"
+          <div className="pt-1">
+            <CustomCheckbox
+              label="Reverse Direction"
               checked={state.cssAnimation.direction === 'reverse'}
-              onChange={(e) =>
+              onChange={(checked) =>
                 onUpdate((p) => ({
                   ...p,
                   cssAnimation: {
                     ...p.cssAnimation,
-                    direction: e.target.checked ? 'reverse' : 'normal',
+                    direction: checked ? 'reverse' : 'normal',
                   },
                 }))
               }
-              className="h-4 w-4 accent-indigo-600"
             />
-          </label>
+          </div>
 
-          <label className="flex items-center justify-between text-xs">
-            <span style={{ color: 'var(--text-secondary)' }}>Loop Infinitely</span>
-            <input
-              type="checkbox"
-              checked={state.cssAnimation.loop}
-              onChange={(e) =>
-                onUpdate((p) => ({
-                  ...p,
-                  cssAnimation: { ...p.cssAnimation, loop: e.target.checked },
-                }))
-              }
-              className="h-4 w-4 accent-indigo-600"
-            />
-          </label>
+          <CustomCheckbox
+            label="Loop Infinitely"
+            checked={state.cssAnimation.loop}
+            onChange={(checked) =>
+              onUpdate((p) => ({
+                ...p,
+                cssAnimation: { ...p.cssAnimation, loop: checked },
+              }))
+            }
+          />
         </section>
       )}
 

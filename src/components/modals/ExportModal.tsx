@@ -8,6 +8,7 @@ import {
   toCssDataUri,
 } from '../../engine/export/svgSerializer';
 import type { StudioState } from '../../types/studio';
+import { CustomCheckbox } from '../ui/CustomCheckbox';
 
 type ExportTab = 'svg' | 'tsx' | 'css' | 'html' | 'raster';
 
@@ -168,34 +169,30 @@ export function ExportModal({
           </div>
 
           <div className="flex items-center gap-4">
-            <label className="flex items-center gap-1.5">
-              <input
-                type="checkbox"
+            <div className="w-40">
+              <CustomCheckbox
+                label="Prune unused <defs>"
                 checked={state.optimizer.pruneDefs}
-                onChange={(e) =>
+                onChange={(checked) =>
                   onUpdate((prev) => ({
                     ...prev,
-                    optimizer: { ...prev.optimizer, pruneDefs: e.target.checked },
+                    optimizer: { ...prev.optimizer, pruneDefs: checked },
                   }))
                 }
-                className="h-3.5 w-3.5 accent-indigo-600"
               />
-              <span>Prune unused &lt;defs&gt;</span>
-            </label>
-            <label className="flex items-center gap-1.5">
-              <input
-                type="checkbox"
+            </div>
+            <div className="w-20">
+              <CustomCheckbox
+                label="Minify"
                 checked={state.optimizer.minified}
-                onChange={(e) =>
+                onChange={(checked) =>
                   onUpdate((prev) => ({
                     ...prev,
-                    optimizer: { ...prev.optimizer, minified: e.target.checked },
+                    optimizer: { ...prev.optimizer, minified: checked },
                   }))
                 }
-                className="h-3.5 w-3.5 accent-indigo-600"
               />
-              <span>Minify</span>
-            </label>
+            </div>
           </div>
         </div>
 

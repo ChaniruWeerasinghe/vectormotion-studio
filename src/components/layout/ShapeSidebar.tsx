@@ -17,6 +17,7 @@ import type {
   StrokeLinecap,
   StudioState,
 } from '../../types/studio';
+import { CustomCheckbox } from '../ui/CustomCheckbox';
 import { CustomSelect, type SelectOption } from '../ui/CustomSelect';
 import { RangeSlider } from '../ui/RangeSlider';
 
@@ -206,20 +207,16 @@ export function ShapeSidebar({ state, onUpdate, onNotify }: ShapeSidebarProps) {
                 }))
               }
             />
-            <label className="flex items-center justify-between text-xs">
-              <span style={{ color: 'var(--text-secondary)' }}>Show Veins</span>
-              <input
-                type="checkbox"
-                checked={state.leaf.showVeins}
-                onChange={(e) =>
-                  onUpdate((p) => ({
-                    ...p,
-                    leaf: { ...p.leaf, showVeins: e.target.checked },
-                  }))
-                }
-                className="h-4 w-4 accent-indigo-600"
-              />
-            </label>
+            <CustomCheckbox
+              label="Show Veins"
+              checked={state.leaf.showVeins}
+              onChange={(checked) =>
+                onUpdate((p) => ({
+                  ...p,
+                  leaf: { ...p.leaf, showVeins: checked },
+                }))
+              }
+            />
             {state.leaf.showVeins && (
               <RangeSlider
                 label="Vein Opacity"
@@ -353,20 +350,16 @@ export function ShapeSidebar({ state, onUpdate, onNotify }: ShapeSidebarProps) {
                 }))
               }
             />
-            <label className="flex items-center justify-between text-xs">
-              <span style={{ color: 'var(--text-secondary)' }}>Star Mode</span>
-              <input
-                type="checkbox"
-                checked={state.polygon.isStar}
-                onChange={(e) =>
-                  onUpdate((p) => ({
-                    ...p,
-                    polygon: { ...p.polygon, isStar: e.target.checked },
-                  }))
-                }
-                className="h-4 w-4 accent-indigo-600"
-              />
-            </label>
+            <CustomCheckbox
+              label="Star Mode"
+              checked={state.polygon.isStar}
+              onChange={(checked) =>
+                onUpdate((p) => ({
+                  ...p,
+                  polygon: { ...p.polygon, isStar: checked },
+                }))
+              }
+            />
             {state.polygon.isStar && (
               <RangeSlider
                 label="Inner Radius Ratio"
@@ -719,26 +712,24 @@ export function ShapeSidebar({ state, onUpdate, onNotify }: ShapeSidebarProps) {
           />
         </div>
 
-        <label className="flex items-center justify-between text-xs pt-1">
-          <span style={{ color: 'var(--text-secondary)' }}>Drop Shadow</span>
-          <input
-            type="checkbox"
+        <div className="pt-1">
+          <CustomCheckbox
+            label="Drop Shadow"
             checked={state.stroke.dropShadow.enabled}
-            onChange={(e) =>
+            onChange={(checked) =>
               onUpdate((p) => ({
                 ...p,
                 stroke: {
                   ...p.stroke,
                   dropShadow: {
                     ...p.stroke.dropShadow,
-                    enabled: e.target.checked,
+                    enabled: checked,
                   },
                 },
               }))
             }
-            className="h-4 w-4 accent-indigo-600"
           />
-        </label>
+        </div>
 
         {state.stroke.dropShadow.enabled && (
           <div className="space-y-2.5 pl-1">
